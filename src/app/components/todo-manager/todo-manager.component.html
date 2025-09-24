@@ -2,8 +2,8 @@
   <h2>TODO Yönetimi</h2>
 
   <div class="controls">
-    <button (click)="onGetTodos()" [disabled]="loadingTodos">GET /api/Todos (Tümünü Getir)</button>
-    <button (click)="toggleNewTodoForm()">POST /api/Todos (Yeni Ekle)</button>
+    <button class="btn" (click)="onGetTodos()" [disabled]="loadingTodos">GET /api/Todos (Tümünü Getir)</button>
+    <button class="btn" (click)="toggleNewTodoForm()">POST /api/Todos (Yeni Ekle)</button>
   </div>
 
   <!-- Yeni Todo Formu -->
@@ -39,7 +39,7 @@
         <input type="date" formControlName="dueDate" />
       </div>
 
-      <div>
+      <div class="form-actions">
         <button type="submit" [disabled]="addingTodo">Ekle</button>
         <button type="button" (click)="toggleNewTodoForm()">İptal</button>
       </div>
@@ -49,7 +49,7 @@
   <!-- Todo Listesi -->
   <div *ngIf="todos?.length; else noTodos" class="todo-list">
     <h3>Todolar</h3>
-    <div *ngFor="let t of todos" class="todo-item">
+    <div *ngFor="let t of todos; trackBy: trackByTodo" class="todo-item">
       <h4>{{ t.title }} <small *ngIf="t.category">({{ t.category.name }})</small></h4>
       <p>{{ t.description }}</p>
       <div>

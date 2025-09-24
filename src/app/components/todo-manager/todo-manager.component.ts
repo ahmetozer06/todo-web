@@ -70,7 +70,12 @@ export class TodoManagerComponent implements OnInit, OnDestroy {
 
   onAddTodo() {
     if (this.todoForm.invalid) {
-      this.todoForm.markAllAsTouched();
+      // Angular v7'de markAllAsTouched yok, tüm kontrolleri elle işaretle
+      Object.values(this.todoForm.controls).forEach(control => {
+        control.markAsTouched();
+        // Eğer nested formGroup varsa derin işaretleme isterseniz,
+        // kontrolün 'controls' propertysi olup olmadığına bakıp rekürsif işleyebilirsiniz.
+      });
       return;
     }
     this.addingTodo = true;
