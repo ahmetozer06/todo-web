@@ -1,0 +1,7 @@
+.container { padding: 12px; max-width: 900px; margin: 0 auto; }
+.controls button { margin-right: 8px; }
+.new-todo-form { border: 1px solid #ddd; padding: 12px; margin-top: 12px; }
+.todo-item { border-bottom: 1px solid #eee; padding: 8px 0; }
+.comments { margin-top: 8px; }
+.add-comment { display:flex; gap:8px; margin-top:8px; }
+.add-comment input { flex:1; }

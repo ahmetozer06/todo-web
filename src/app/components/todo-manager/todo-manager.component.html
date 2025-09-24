@@ -1,0 +1,85 @@
+<div class="todo-manager container">
+  <h2>TODO Yönetimi</h2>
+
+  <div class="controls">
+    <button (click)="onGetTodos()" [disabled]="loadingTodos">GET /api/Todos (Tümünü Getir)</button>
+    <button (click)="toggleNewTodoForm()">POST /api/Todos (Yeni Ekle)</button>
+  </div>
+
+  <!-- Yeni Todo Formu -->
+  <div *ngIf="showNewTodoForm" class="new-todo-form">
+    <h3>Yeni Todo Ekle</h3>
+    <form [formGroup]="todoForm" (ngSubmit)="onAddTodo()">
+      <div>
+        <label>Başlık</label>
+        <input formControlName="title" />
+        <div *ngIf="todoForm.controls.title.touched && todoForm.controls.title.invalid">
+          Başlık gerekli.
+        </div>
+      </div>
+
+      <div>
+        <label>Açıklama</label>
+        <textarea formControlName="description"></textarea>
+      </div>
+
+      <div>
+        <label>Kategori</label>
+        <select formControlName="categoryId">
+          <option [ngValue]="null">-- Seçiniz --</option>
+          <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+        </select>
+        <div *ngIf="todoForm.controls.categoryId.touched && todoForm.controls.categoryId.invalid">
+          Kategori seçmelisiniz.
+        </div>
+      </div>
+
+      <div>
+        <label>Son Tarih</label>
+        <input type="date" formControlName="dueDate" />
+      </div>
+
+      <div>
+        <button type="submit" [disabled]="addingTodo">Ekle</button>
+        <button type="button" (click)="toggleNewTodoForm()">İptal</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Todo Listesi -->
+  <div *ngIf="todos?.length; else noTodos" class="todo-list">
+    <h3>Todolar</h3>
+    <div *ngFor="let t of todos" class="todo-item">
+      <h4>{{ t.title }} <small *ngIf="t.category">({{ t.category.name }})</small></h4>
+      <p>{{ t.description }}</p>
+      <div>
+        <strong>Durum:</strong> {{ t.isDone ? 'Tamamlandı' : 'Açık' }}
+        <span *ngIf="t.dueDate"> • Son: {{ t.dueDate | date:'shortDate' }}</span>
+      </div>
+
+      <!-- Yorumlar -->
+      <div class="comments">
+        <button (click)="loadComments(t)">Yorumları Yükle</button>
+
+        <div *ngIf="t.comments?.length">
+          <h5>Yorumlar</h5>
+          <ul>
+            <li *ngFor="let c of t.comments">
+              <small>{{ c.author || 'Anon' }} - {{ c.createdAt | date:'short' }}</small>
+              <div>{{ c.text }}</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="add-comment">
+          <input [(ngModel)]="commentInputs[t.id]" placeholder="Yorum yaz..." />
+          <button (click)="addComment(t)" [disabled]="commentLoading[t.id]">Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noTodos>
+    <p>Henüz todo yok. "GET /api/Todos" butonuna basarak çekebilirsin.</p>
+  </ng-template>
+</div>
